@@ -1,0 +1,31 @@
+---
+- name: Configure Week 6 application server
+  hosts: app
+  become: true
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Create application user
+      user:
+        name: appuser
+        state: present
+        create_home: true
+        shell: /bin/bash
+
+    - name: Create application page
+      copy:
+        content: "Week 6 server updated by Ansible\n"
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started

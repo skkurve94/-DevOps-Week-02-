@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+week6_ansible_key
+week6_ansible_key.pub
+
+ansible/.ansible/
+__pycache__/
+*.pyc
